@@ -19,20 +19,19 @@ st.caption("Produce Quality Grading & Mandi Price Intelligence")
 # 2. Sidebar for API Key & Quick Instructions
 # ---------------------------------------------------------
 st.sidebar.header("Setup")
-api_key = st.sidebar.text_input(
-    "Gemini API Key",
+sidebar_key = st.sidebar.text_input(
+    "Custom Gemini API Key (optional)",
     type="password",
-    help="Create a free API key in Google AI Studio.",
+    help="Leave blank to use the built-in demo key, or paste your own.",
 )
 
-st.sidebar.markdown("---")
-st.sidebar.markdown(
-    """
-    **How to test:**
-    1. Paste your Gemini API key in the sidebar.
-    2. Choose a crop and upload or snap a photo.
-    3. Click **Analyze Quality & Find Prices**.
-    """
+default_key = ""
+try:
+    default_key = st.secrets.get("GEMINI_API_KEY", "")
+except Exception:
+    default_key = ""
+
+api_key = sidebar_key.strip() or default_key
 )
 
 # ---------------------------------------------------------
