@@ -32,7 +32,7 @@ except Exception:
     default_key = ""
 
 api_key = sidebar_key.strip() or default_key
-)
+
 
 # ---------------------------------------------------------
 # 3. Sample Mandi Price Table (Pandas)
